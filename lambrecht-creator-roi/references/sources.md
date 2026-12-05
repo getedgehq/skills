@@ -2,7 +2,7 @@
 
 Credit: Moritz Lambrecht and Ad Specialist for the public performance creator-marketing approach. This register records public material fetched with curl on 2026-10-02. Descriptions below are paraphrases. No paywalled material or existing third-party skill was used.
 
-[S1] Marketing Performance and Influencer Marketing: With an ROI focus for measurable success. Ad Specialist, dated 2025-11-25. URL: https://www.adspecialist.de/en/blog/marketing-performance-und-influencer-marketing-roi-steigern/
+[S1] Marketing Performance and Influencer Marketing: With an ROI focus for measurable success. Ad Specialist, dated 2025-11-25.
 Contribution: Upway case, CAC and session economics, conservative forecasts, creative freedom, testing, and budget accountability; agency-reported results are illustrative, not independent proof.
 Access: public article.
 
@@ -30,7 +30,7 @@ Access: Post body fetched directly with curl; linked slides offered through enga
 Contribution: Store and analytics data plus historical audience evidence guide channel choice; self-reported case illustrates acquisition-led diversification.
 Access: Post body fetched directly with curl. The post discusses 2023 activity; exact post date was not established. Attribution and cost definitions are not fully disclosed.
 
-[S8] Social Media KPIs: Tracking in Influencer Marketing 2026. Moritz Lambrecht, Ad Specialist, displayed date 2025-05-28. URL: https://www.adspecialist.de/en/blog/social-media-kpis-und-tracking-von-influencer-marketing-in-2025/
+[S8] Social Media KPIs: Tracking in Influencer Marketing 2026. Moritz Lambrecht, Ad Specialist, displayed date 2025-05-28.
 Contribution: Distinguishes ROAS and ROI, actual reach and impressions, meaningful engagement, audience fit, assisted conversions, and tracking limitations.
 Access: public article. Title, URL year, and displayed date differ; treat it as a currently fetched page rather than assuming an unchanged historical version.
 
