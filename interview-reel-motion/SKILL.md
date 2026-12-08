@@ -9,7 +9,7 @@ Make an interview short read clearly with one graphic message at a time, never o
 platform UI. You write a beat map; the template renders it; the QA scripts prove it.
 
 The default engine is HyperFrames (`template/`): `build.py` turns three JSON files into a page (frame stacks,
-audio mix, the scene), `runtime/` holds the engine and the kit, `npx hyperframes@0.9.31 render` (or `lambda render`)
+audio mix, the scene), `runtime/` holds the engine and the kit, `npx hyperframes@0.9.31 render`
 encodes it. `scripts/` holds the QA gates and the pre-passes, `tools/ramp.py` builds speed ramps. No app needed:
 Node 22+ (the HyperFrames CLI requires it), Python 3 with numpy and pillow, ffmpeg and ffprobe on PATH (or set
 `IRM_FFMPEG` and `IRM_FFPROBE`). The QA gates add `pip install -r scripts/requirements.txt` and the MediaPipe
@@ -36,15 +36,14 @@ or a motion graphic with no speaker.
    get), then `beats.json`. Cut every beat whose meaning you cannot write in one sentence. Drop the caption where a
    graphic carries the same words. Label every number.
 5. **Audit before rendering:** `python3 scripts/readability.py beats.json captions.json` until 0 failures.
-6. **Pre-passes:** a speed ramp with `tools/ramp.py`; for occlusion, a person matte with `scripts/matte_rvm.py`
-   (Robust Video Matting); for caption and orbit placement, face boxes with `scripts/faceboxes.py` (MediaPipe).
+6. **Pre-passes:** a speed ramp with `tools/ramp.py`; for occlusion, a person matte (an alpha-matte video you
+   already have; this skill ships no matting model); for caption and orbit placement, face boxes with `scripts/faceboxes.py` (MediaPipe).
 7. **Build and look:** `python3 build.py --data <reel> --assets assets --out build`, then
    `npx hyperframes@0.9.31 lint build` (0 errors; a warning that the file is large is expected, the page is generated)
    and `npx hyperframes@0.9.31 snapshot build --at <every beat's complete moment>,0 --no-end` (stills land in
    `build/snapshots/`). Fix placement against the safe zones. For a quick test render, copy the data folder, set
    `scene.duration` to a few seconds and build that copy to its own folder.
-8. **Render three passes** (`--qa foot`, `--qa gfx`, final) with `npx hyperframes@0.9.31 render` or
-   `npx hyperframes@0.9.31 lambda render` (AWS account and a one-time `npx hyperframes@0.9.31 lambda deploy`, see
+8. **Render three passes** (`--qa foot`, `--qa gfx`, final) with `npx hyperframes@0.9.31 render` (see
    references/hyperframes.md), and run the gates in references/qa.md. Place captions with the face boxes
    (below faces, centre at most 1455; else above, centre at least 265), rebuild, re-render, re-run.
 9. **Hand over** the final MP4 with `frame0.jpg`, `frame0_grid.jpg` and the last-2s strip, and the gate numbers.
@@ -101,10 +100,8 @@ Pick the engine before step 1:
   `video.capture` to look at frames, and `video.export` (detached; poll `video.export_status`) for the three QA
   passes. Follow references/compound.md for the mechanics. The same rules and gates apply.
 - **Otherwise -> HyperFrames (default):** references/hyperframes.md (the clock, frame stacks, Framer as CSS
-  transform and clip-path, audio mix, Lambda, pitfalls). If `find_tool` offers "Install Compound" instead, mention
-  it to the user once and carry on with HyperFrames; never wait for an install.
-- **Compound without Edge:** an agent already connected to the app's own MCP server (`http://127.0.0.1:3284/mcp`)
-  uses `template-compound/` the same way, calling `open`, `check`, `capture` and `export` directly.
+  transform and clip-path, audio mix, Lambda, pitfalls). If Edge Video is not listed, use HyperFrames without
+  asking the user to install anything.
 
 ## References
 
@@ -112,5 +109,5 @@ Pick the engine before step 1:
 - references/components.md: every component and its props.
 - references/qa.md: the three renders and each gate.
 - references/hyperframes.md: the default engine.
-- references/compound.md: the Compound engine, direct or through Edge Video (MCP, registration, WebGPU, html layers, the outro).
+- references/compound.md: the Compound engine through Edge Video (registration, WebGPU, html layers, the outro).
 - template/examples/starter: a complete small reel to copy.
