@@ -56,12 +56,10 @@ python3 build.py --data examples/starter --assets assets --out build          # 
 npx hyperframes@0.9.31 lint build && npx hyperframes@0.9.31 validate build                    # 0 errors
 npx hyperframes@0.9.31 snapshot build --at 0,3.5,9.2 --no-end                          # stills at chosen times
 npx hyperframes@0.9.31 render build --output final.mp4 --quality high                  # local render
-npx hyperframes@0.9.31 lambda render build --width 1080 --height 1920 --fps 30 --wait  # AWS Lambda render
 python3 build.py ... --qa gfx --out build_gfx  &&  python3 build.py ... --qa foot --out build_foot
 ```
 
-Local renders need a real ffmpeg on PATH. Long reels or many renders go to Lambda (`hyperframes lambda deploy`
-once, then `lambda render` from the project folder; it reads `.hyperframes/lambda-stack-<name>.json`).
+Local renders need a real ffmpeg on PATH.
 
 ## Pitfalls found in the port
 
@@ -88,7 +86,7 @@ reports the same lines for both engines. Lambda's audio path lands about 0.9 dB 
 ## Matte check (occlusion)
 
 A 6 s test over a face clip (OrbitCards then TypeRing, each as a `back` beat, a Matte beat and a `front` beat,
-matte from `scripts/matte_rvm.py`, `noGo` rows from `scripts/faceboxes.py --nogo`) rendered on Lambda: the rear
+an RGBA person matte, `noGo` rows from `scripts/faceboxes.py --nogo`) rendered on Lambda: the rear
 cards and the ring's back arc pass behind the head for 61 and 85 consecutive frames, with at most 2 px of back
 layer showing over the person; face zone 0 px; no halo at the hair edge at 2x. Two things this test fixed: each
 Matte beat needs its own copy of the matte stack (one shared element was hidden by the later beat), and the

@@ -32,8 +32,7 @@ three QA renders, export each, trim by frame count.
 
 ## Compound specifics
 
-- **MCP.** The Compound app serves MCP over streamable HTTP at `http://127.0.0.1:3284/mcp`. Initialise a session
-  (`initialize`, then `notifications/initialized`), keep the `mcp-session-id` header, then call tools.
+- **Session.** Edge Video opens and keeps the app session; nothing to initialise by hand.
 - **Per-session registration.** Project tools need a project ID. Call `open` with the project folder's absolute
   path at the start of every MCP session (it registers or creates the project and returns the ID); IDs from an
   earlier session are not reused.

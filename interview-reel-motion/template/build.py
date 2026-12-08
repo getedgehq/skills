@@ -3,7 +3,7 @@
 
   python3 build.py --data examples/proof --assets assets [--qa gfx|foot] [--out .] [--reuse]
 
-What it does (all pre-passes; the render itself is `npx hyperframes@0.9.31 render` or `hyperframes lambda render`):
+What it does (all pre-passes; the render itself is `npx hyperframes@0.9.31 render`):
   1. cuts the clips into pieces (same rule as the engine) and lists the source frame every output frame shows
   2. extracts exactly those frames as JPEG stacks (stacks/<key>/<n>.jpe) with ffmpeg; the page swaps them
      per frame, so the render never depends on <video> seeking (HyperFrames Lambda does not wait for seeks)
@@ -231,7 +231,7 @@ def main():
     ap.add_argument("--qa", default="", choices=["", "gfx", "foot"], help="gfx: graphics on magenta, no footage; foot: footage only")
     ap.add_argument("--quality", type=int, default=92, help="JPEG quality of the frame stacks")
     ap.add_argument("--reuse", action="store_true", help="keep existing stacks and mix")
-    ap.add_argument("--matte", default=None, help="folder of RGBA person-matte PNGs from scripts/matte_rvm.py, as <stack key>/<frame>.png")
+    ap.add_argument("--matte", default=None, help="folder of RGBA person-matte PNGs (any matting tool), as <stack key>/<frame>.png")
     a = ap.parse_args()
     r, beats, caps = load(a.data)
     assets, out = Path(a.assets).resolve(), Path(a.out).resolve()

@@ -37,7 +37,7 @@ are wrapped by the engine in an eased group (`exit`, `fadeIn` frames).
 | **ParticleText** | `text`, `y`, `height`, `size`, `form`, `resolve`, `dissolve`, `count` | points swarm onto the word's raster, then the word resolves (three.js) |
 | **TypeRing** | `text`, `inner`, `y`, `tilt`, `roll`, `spin` | chrome type ring (three.js); only for a brand line that earns it |
 | **OrbitCards** | `cards [{kind: video, phone, stat, image, ...}]`, `cx`, `cy`, `rx`, `rz`, `every`, `layer`, `noGo` | proof cards orbiting above a head (CSS 3D perspective, as in the original); only with real, stated proof. `noGo`: one row per frame from the beat start, `[top, bottom, left, right, headL, headR]`, from `scripts/faceboxes.py --nogo t0-t1` on the foot render; a card in front of the face box lifts out, a card behind the head between headL and headR stays for the matte to hide |
-| **Matte** | none (span only) | the person cut out of the A-roll (RGBA frames from `scripts/matte_rvm.py`, same framing) laid over the beats listed before it: put a TypeRing or OrbitCards with `layer: "back"` before it and the same with `layer: "front"` after it, so the far half passes behind the head |
+| **Matte** | none (span only) | the person cut out of the A-roll (RGBA frames from an RGBA person matte (any matting tool; the skill ships none), same framing) laid over the beats listed before it: put a TypeRing or OrbitCards with `layer: "back"` before it and the same with `layer: "front"` after it, so the far half passes behind the head |
 
 ## Footage
 
@@ -47,4 +47,4 @@ are wrapped by the engine in an eased group (`exit`, `fadeIn` frames).
 | CameraPush (`runtime/kit.js`) | custom beat or page code | perspective push or tilt on a footage node with a real CSS 3D camera (perspective, translateZ, rotateX/Y); up to 4 keys |
 | Frame stacks (`build.py`) | pre-pass | the exact source frame every output frame shows, as JPEG files the page toggles per frame (no `<video>` seeking, so Lambda renders are exact) |
 | `tools/ramp.py` | pre-render, then a clip with `src` | a speed ramp 1.0x to vmin to 1.0x made of interpolated frames |
-| `scripts/matte_rvm.py`, `scripts/faceboxes.py` | pre-pass | person matte for occlusion (Robust Video Matting) and per-frame face boxes (MediaPipe) |
+| `scripts/faceboxes.py` | pre-pass | per-frame face boxes (MediaPipe); the occlusion matte is an input you supply |

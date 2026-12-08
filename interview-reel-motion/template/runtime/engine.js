@@ -192,7 +192,7 @@
       ]);
     },
     ParticleText: (b, s, e) => threeNode("ParticleText", { id: `${b.id}c`, s, e, ...Pp(b) }),
-    /** occlusion: the person matte (RGBA frames from scripts/matte_rvm.py) over the back layers, same framing as the A-roll */
+    /** occlusion: the person matte (RGBA frames you supply) over the back layers, same framing as the A-roll */
     Matte: (b, s, e) => { const n = framerNode("matte", `matte:${b.id}`); return { el: n.el, update(t) { if (N.live(t, s, e)) n.update(t); else n.el.style.display = "none"; } }; },
   };
   function renderBeat(b) {
